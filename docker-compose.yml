@@ -1,11 +1,11 @@
 services:
-  pytorch_container:
+  botsort:
     build:
       context: .
       dockerfile: Dockerfile
-    image: pytorch_container
+    image: botsort
     runtime: nvidia
-    container_name: pytorch_container
+    container_name: botsort
     shm_size: '8gb'
     volumes:
       - .:/app/pytorch_container
