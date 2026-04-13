@@ -93,6 +93,36 @@ python test.py --data data/coco128.yaml --img 640 --batch 32 --conf 0.001 --iou 
 
 ---
 
+## BoT-SORTのデモ実行
+
+### 1. 事前学習済みモデルのダウンロード
+
+コンテナ内で以下を実行します。
+
+ディレクトリを作成：
+```bash
+mkdir -p /app/BoT-SORT/pretrained
+```
+
+モデルをダウンロード：
+```bash
+wget -O /app/BoT-SORT/pretrained/yolov7-d6.pt https://github.com/WongKinYiu/yolov7/releases/download/v0.1/yolov7-d6.pt
+```
+
+### 2. デモを実行
+
+ディレクトリ移動：
+```bash
+cd /app/BoT-SORT
+```
+
+デモを実行：
+```bash
+python3 tools/mc_demo_yolov7.py --weights pretrained/yolov7-d6.pt --source /app/BoT-SORT/yolov7/inference/images/ --fuse-score --agnostic-nms
+```
+
+---
+
 ## Inferenceの実行
 
 ### 1. detect.py を実行
