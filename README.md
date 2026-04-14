@@ -121,6 +121,38 @@ cd /app/BoT-SORT
 python3 tools/mc_demo_yolov7.py --weights pretrained/yolov7-d6.pt --source /app/BoT-SORT/yolov7/inference/images/ --fuse-score --agnostic-nms
 ```
 
+### 3. 動画ファイルで実行
+
+テスト用の動画をダウンロード：
+```bash
+curl -L https://github.com/intel-iot-devkit/sample-videos/raw/master/face-demographics-walking.mp4 -o test.mp4
+```
+
+動画に対してデモを実行：
+```bash
+python3 tools/mc_demo_yolov7.py --weights pretrained/yolov7-d6.pt --source /app/BoT-SORT/test.mp4 --fuse-score --agnostic-nms
+```
+
+ffmpegをインストール：
+```bash
+apt-get update && apt-get install -y ffmpeg
+```
+
+fps=1で画像に切り出し：
+```bash
+ffmpeg -i runs/detect/exp/test.mp4 -vf fps=1 /tmp/frame_%03d.jpg
+```
+
+imgcatで1フレームごとに視聴：
+```bash
+imgcat /tmp/frame_*.jpg
+```
+
+フレーム画像を削除する際のコマンドメモ：
+```bash
+rm /tmp/frame_*.jpg
+```
+
 ---
 
 ## Inferenceの実行
